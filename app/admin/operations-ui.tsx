@@ -16,7 +16,7 @@ export function ModuleAccess({ module, actor }: { module: Module; actor: Actor }
     <header className={s.accessIntro}>
       <span className={s.accessIcon} aria-hidden="true"><LockKeyhole size={24}/></span>
       <div><span className={s.accessEyebrow}>Module access</span><h1>{label}</h1>
-        <p>Your <strong>{actor.role}</strong> role doesn’t currently include access to this module.</p>
+        <p>Your {actor.role} role needs additional access.</p>
       </div>
     </header>
     <div className={s.accessFacts}>
