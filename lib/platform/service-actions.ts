@@ -188,7 +188,7 @@ export async function serviceChange(
     if (action === "save") {
       const rows = await tx.rows(
         "UPDATE testimonials SET first_name=?,rating=?,story=?,allow_publication=?,featured=CASE WHEN ?=0 THEN 0 ELSE featured END,revision=revision+1 WHERE id=? AND revision=? RETURNING id",
-        [v.first_name, v.rating, v.story, Number(v.allow_publication), Number(v.allow_publication), id, revision ?? -1],
+        [v.first_name, v.rating, v.story, Number(v.allow_publication), Number(v.allow_publication), id || "", revision ?? -1],
       );
       requireValue(rows.length, "Refresh this testimonial before editing.", 409);
     } else {
