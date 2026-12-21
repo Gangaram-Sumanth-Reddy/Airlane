@@ -1,0 +1,140 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 70px);
+  padding-bottom: clamp(36px, 4vw, 64px);
+  color: var(--site-ink);
+  background: #f8f8fc;
+}
+
+.page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(270px, 23vw, 370px);
+  content: "";
+  background: linear-gradient(to bottom, transparent 58%, #f8f8fc 100%),
+    url("/images/bookings-airport-panorama.webp") center 19% / cover no-repeat, #f1edf7;
+}
+
+.hero, .content {
+  width: var(--desktop-content);
+  margin-inline: auto;
+}
+
+.hero {
+  padding-block: clamp(62px, 6vw, 94px) clamp(32px, 3.3vw, 52px);
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: clamp(40px, 3.6vw, 56px);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+.hero p, .empty p {
+  margin: 12px 0 0;
+  color: #4f4c66;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.5;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(22px, 2vw, 32px);
+  padding-top: clamp(20px, 2vw, 32px);
+  border-top: 1px solid #dedbea;
+}
+
+.filters button, .book, .lookup button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.filters button {
+  min-width: clamp(152px, 14vw, 207px);
+  min-height: clamp(47px, 3.8vw, 58px);
+  padding: 9px 18px;
+  border: 1px solid #d5d2e4;
+  border-radius: 99px;
+  background: #ffffffde;
+  color: var(--site-ink);
+  font-size: 15px;
+}
+
+.filters button:hover { border-color: #aea8ca; background: #fff; }
+.filters button[aria-pressed="true"], .book {
+  color: white;
+  border: 1px solid #e25312;
+  background: linear-gradient(108deg, #f46818, #e8500c);
+  box-shadow: 0 4px 10px #c34b1020;
+}
+
+.panel {
+  padding: clamp(34px, 4vw, 62px) clamp(24px, 3vw, 46px) clamp(26px, 2.6vw, 40px);
+  border: 1px solid #e0deed;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffffffa, #fcfbffed);
+  box-shadow: 0 8px 24px #29224509;
+}
+
+.empty { display: grid; justify-items: center; text-align: center; }
+.illustration {
+  display: grid;
+  width: clamp(78px, 7vw, 100px);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 19px;
+  color: #2c206c;
+  border-radius: 25%;
+  background: linear-gradient(140deg, #edeaf9, #f5f3fc);
+}
+.empty h2 { margin: 0; font-size: clamp(25px, 2vw, 31px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+.empty p { margin-top: 8px; font-size: 16px; }
+.book { min-height: 48px; padding: 10px 24px; margin-top: 22px; border-radius: 14px; }
+.book:hover { background: #db4b0c; }
+
+.lookup {
+  width: min(100%, 485px);
+  margin: 30px auto 0;
+  padding-top: 12px;
+  border-top: 1px solid #e5e2f0;
+  text-align: center;
+}
+
+.lookup button {
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--purple);
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+}
+
+.lookup button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page button:focus-visible { outline: 3px solid #62539a; outline-offset: 3px; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards :global(.booking-list-card) { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 16px; text-align: left; }
+.cards :global(.booking-list-head) { flex: 1; grid-template-columns: 64px minmax(0, 1fr); row-gap: 8px; }
+.cards :global(.booking-list-head) > img { grid-row: 1; height: 44px; }
+.cards :global(.booking-list-id-price) { grid-column: 1 / -1; flex-wrap: wrap; }
+.cards :global(.booking-list-id-price) > b { white-space: normal; overflow-wrap: anywhere; }
+.cards :global(.booking-list-topline) { flex-wrap: wrap; gap: 4px 8px; }
+.cards :global(.booking-list-card):hover { border-color: #bcb5d3; }
+
+@media (min-width: 1024px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

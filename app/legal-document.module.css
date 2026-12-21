@@ -1,0 +1,149 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+  color: #373344;
+}
+
+.inner {
+  width: var(--desktop-content, min(1140px, calc(100% - 40px)));
+  margin-inline: auto;
+  padding-block: clamp(46px, 5vw, 78px) clamp(60px, 7vw, 100px);
+}
+
+.header {
+  position: relative;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e8e5ee;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 18px auto;
+  width: clamp(82px, 12vw, 158px);
+  pointer-events: none;
+  background: radial-gradient(circle, #f6cfb1 1.5px, transparent 2px) top right / 11px 11px;
+  mask-image: linear-gradient(115deg, transparent 3%, #000 86%);
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(35px, 3.4vw, 50px);
+  line-height: 1.08;
+  font-weight: 740;
+  letter-spacing: -.052em;
+}
+
+.updated {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #665f72;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 245px);
+  column-gap: clamp(44px, 6.5vw, 96px);
+  align-items: start;
+  padding-top: clamp(26px, 3vw, 40px);
+}
+
+.document {
+  max-width: 84ch;
+  font-size: 16px;
+  line-height: 1.68;
+  overflow-wrap: break-word;
+}
+
+.document p { margin: 0; }
+.document p + p, .section ol { margin-top: 12px; }
+.document .intro { color: #302a41; font-size: clamp(17px, 1.24vw, 19px); line-height: 1.6; }
+.document a, .back { color: var(--purple); }
+.document a { text-decoration: underline; text-decoration-color: #b3a5c8; text-underline-offset: 3px; }
+.document a:hover { text-decoration-color: currentColor; }
+.section { margin-top: clamp(30px, 3vw, 44px); }
+.section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .4em;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(21px, 1.6vw, 25px);
+  font-weight: 680;
+  line-height: 1.28;
+  letter-spacing: -.029em;
+}
+.section h2 span { color: #65557d; font-variant-numeric: tabular-nums; }
+.section ol { list-style-type: lower-alpha; margin-bottom: 0; padding-inline-start: 1.7em; }
+.section li { padding-inline-start: .22em; }
+.section li + li { margin-top: 8px; }
+.section strong { font-weight: 650; color: #312b41; }
+
+.contents {
+  position: sticky;
+  top: 94px;
+  padding-inline-start: 23px;
+  border-inline-start: 2px solid #ecd7c7;
+}
+.contents h2 { margin: 0 0 10px; color: var(--ink); font-size: 16px; font-weight: 700; }
+.links { list-style: decimal; margin: 0; padding-inline-start: 1.35em; color: #72697d; font-size: 14px; line-height: 1.5; }
+.links li { padding-inline-start: 3px; }
+.links a { display: block; padding-block: 5px; color: #51485f; text-decoration: none; }
+.links a:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
+.page :is(a, button, summary):focus-visible { outline: 2px solid #72589a; outline-offset: 3px; border-radius: 2px; }
+.mobileContents, .back { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .contents { display: none; }
+  .mobileContents {
+    display: block;
+    margin-top: 20px;
+    border-block: 1px solid #e8e5ee;
+  }
+  .mobileContents summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    color: var(--purple);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 650;
+    list-style: none;
+  }
+  .mobileContents summary::-webkit-details-marker { display: none; }
+  .mobileContents[open] summary svg { transform: rotate(180deg); }
+  .mobileContents nav { padding-block: 0 12px; }
+}
+
+@media (max-width: 767px) {
+  .inner { padding-block: max(10px, env(safe-area-inset-top)) 48px; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .header { padding-bottom: 18px; }
+  .header::after { display: none; }
+  .section { scroll-margin-top: 18px; }
+  .document { line-height: 1.6; }
+}
+
+@media print {
+  .back, .contents, .mobileContents, .header::after { display: none; }
+  .inner { width: 100%; padding: 0; }
+  .layout { display: block; }
+  .section h2 { break-after: avoid; }
+}

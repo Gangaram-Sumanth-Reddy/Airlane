@@ -1,0 +1,82 @@
+.page {
+  min-height: calc(100svh - 70px);
+  padding: clamp(28px, 6vh, 72px) clamp(20px, 4vw, 48px) 64px;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 95% 0%, #fff3ea 0, transparent 52%),
+    linear-gradient(155deg, #f1eff9, #f8f8fc 56%, #faf9fc);
+}
+
+.content { width: min(100%, 560px); margin-inline: auto; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.card {
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid #e2dfec;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 12px 40px #261a660a;
+}
+
+.card h1 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+.card > p { margin: 12px 0 28px; max-width: 43ch; color: #59566b; font-size: 16px; line-height: 1.5; }
+.form { display: grid; gap: 20px; }
+.form :global(.field) { margin: 0; min-width: 0; }
+.form :global(.field) > span:first-child { margin: 0 0 7px; color: var(--ink); font-size: 14px; font-weight: 650; }
+.form :global(.input-wrap), .form :global(.input-wrap) input { height: 50px; }
+.form :global(.input-wrap) input {
+  min-width: 0;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cfcdd9;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.form :global(.input-wrap) input::placeholder { font-size: inherit; color: #747184; opacity: 1; }
+.form :global(.input-wrap) input:focus { border-color: #695999; box-shadow: 0 0 0 3px #261a6612; }
+.form :global(.input-prefix) { font-size: 14px; }
+.form :global(.error-message) { margin: 0; font-size: 14px; }
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: #dc480b;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit:hover:enabled { background: #c5430c; }
+.submit:disabled { background: #edeaf0; color: #676271; cursor: default; }
+.submit:focus-visible, .back:focus-visible { outline: 3px solid #695999; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .page { min-height: 100svh; padding: max(12px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+  .card { padding: 24px 20px; border-radius: 17px; }
+}

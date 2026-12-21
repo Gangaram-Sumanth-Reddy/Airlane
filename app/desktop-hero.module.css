@@ -1,0 +1,202 @@
+.mobileScene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  container-type: size;
+  background-color: #f3effa;
+}
+
+.hero::before, .mobileScene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Stretch only the empty sky, floor and outer margins. The aircraft and car
+     share one uniformly scaled 1514 × 635 region of the 1584 × 993 artwork. */
+  --scene-width: min(95.58cqw, 170cqh);
+  --side: calc((100cqw - var(--scene-width)) / 2);
+  --floor: max(4cqh, calc((100cqh - 60cqw) / 2));
+  --sky: calc(100cqh - var(--scene-width) * 635 / 1514 - var(--floor));
+  border-image-source: url("/images/home-airlane-pearl-sedan.webp");
+  border-image-slice: 315 35 43 fill;
+  border-image-width: var(--sky) var(--side) var(--floor);
+  border-image-repeat: stretch;
+}
+
+.mobileScene::before {
+  --floor: max(4cqh, calc((100cqh - 60cqw) / 3));
+}
+
+@media (min-width: 768px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    container-type: size;
+    height: calc(100vh - var(--desktop-header-height));
+    height: calc(100dvh - var(--desktop-header-height));
+    min-height: 320px;
+    text-align: center;
+    color: var(--site-ink);
+    background-color: #f3effa;
+  }
+
+  .hero h1 {
+    margin: 0;
+    padding: clamp(22px, 8cqh, 88px) 24px 0;
+    font-size: clamp(36px, min(5.1vw, 10cqh), 80px);
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -.055em;
+  }
+
+  .hero p {
+    margin: 12px auto 0;
+    padding-inline: 24px;
+    color: #3c354a;
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.5;
+  }
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(490px, calc(100% - 36px));
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: clamp(22px, 2.3vw, 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #e6e3eb;
+  border-radius: 22px;
+  box-shadow: 0 24px 80px #17112c35;
+}
+
+.dialog::backdrop { background: #16132770; backdrop-filter: blur(4px); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.dialogHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.dialogHeader h2 { margin: 0; font-size: 28px; font-weight: 720; line-height: 1.18; letter-spacing: -.04em; }
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f4f3f7;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.form { display: grid; gap: 16px; }
+.types { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 13px; background: #f3f2f6; }
+.types button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #585368;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.types button[aria-pressed="true"] { color: var(--ink); border-color: #e7d9cd; background: #fff9f4; box-shadow: 0 1px 3px #221b3810; }
+.types button[aria-pressed="true"] svg { color: #cf5018; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.form :global(.location-field) { margin: 0; }
+.field > span:first-child, .timeField legend, .form :global(.location-field) > label { color: #302b42; font: inherit; font-weight: 650; font-size: 14px; }
+.form :global(.location-field) > label { margin: 0 0 6px; }
+.control { position: relative; display: flex; align-items: center; min-width: 0; }
+.control svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #696579;
+  pointer-events: none;
+}
+.control svg:first-child { inset-inline-start: 13px; }
+.field input, .field select, .form :global(.input-wrap) input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #d8d5df;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+
+.field select {
+  appearance: none;
+  padding-inline: 40px;
+  cursor: pointer;
+}
+.form :global(.input-wrap) input { padding-inline-start: 40px; }
+.form :global(.input-wrap) { height: 46px; }
+.form :global(.input-wrap) input::placeholder { color: #797487; }
+.form :global(.location-suggestions) { top: calc(100% + 3px); max-height: min(190px, 28dvh); }
+.schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.timeField { min-width: 0; margin: 0; padding: 0; border: 0; }
+.timeField legend { padding: 0; margin: 0 0 6px; }
+.timeParts {
+  height: 46px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #d8d5df;
+  border-radius: 10px;
+  background: #fff;
+}
+.timePart { --select-icon-size: 12px; --select-inset: 4px; --select-gap: 2px; display: flex; align-self: stretch; min-width: 0; }
+.timePart + .timePart { border-inline-start: 1px solid #e4e1eb; }
+.timeParts:focus-within { outline: 2px solid #7866ab; outline-offset: 2px; }
+.timePart select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 15px 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+}
+.timePart select:invalid { color: #676276; }
+.timePart select:hover { background-color: #f6f5f8; }
+.form :global(.error-message) { margin: 0; }
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #f16a1b, #e84c0b);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit:hover { background: #d64c0d; }
+.close:hover { background: #e9e7ef; }
+.dialog :is(input, button, select):focus-visible { outline: 2px solid #7866ab; outline-offset: 2px; }

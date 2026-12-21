@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Airlane
 
-## Getting Started
+Airlane connects the Bengaluru airport booking website and the staff operations portal. Both use the same booking reference, fare snapshot and driver assignment history.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 24 or newer and npm.
+
+```sh
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the [passenger website](http://127.0.0.1:3000) or the [staff portal](http://127.0.0.1:3000/admin). Local development creates a SQLite database in `.data/`. Set `AIRLANE_ADMIN_PASSWORD` and `AIRLANE_SESSION_SECRET` for first-time staff setup. An existing installation can keep its local environment file.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To populate Booking Management for a local demo, open the staff portal once and run `npm run seed:demo-bookings`. This adds 20 fictional rides dated around the day of setup, with passenger profiles and driver assignments. You can find them by searching for `ALN-DEMO` in Advanced filters. Running the command again preserves existing rides and edits.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Passenger bookings
 
-## Learn More
+Passengers verify their mobile by SMS, complete their profile, book an airport ride and view its status and assigned driver across devices. Stored bookings retain their quoted fare. Existing guest rides can be linked to a verified mobile using the booking reference. Local development without a phone provider supports guest checkout. Production requires mobile verification.
 
-To learn more about Next.js, take a look at the following resources:
+## Staff operations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The portal connects booking management, dispatch, fleet, passengers, communications, support and administration. Named staff manage assignments and replacements. Dispatch prepares WhatsApp messages for staff to send. Nine Resend template types cover account welcome, the booking lifecycle, reminders and staff-authored messages. Approved passenger reviews and published website copy appear on the passenger site.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the [18-module delivery report](ADMIN-PORTAL-DELIVERY.md) for implemented workflows, verification and release status. The [deployment guide](DEPLOYMENT.md) covers migrations, staff setup, phone verification, message delivery, scheduling and staging acceptance. The [API reference](API.md) documents application endpoints, and the [product specification](ADMIN-PORTAL-DESIGN.md) records the original phased design.

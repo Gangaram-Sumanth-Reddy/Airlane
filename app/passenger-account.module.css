@@ -1,0 +1,173 @@
+.card {
+  padding: 20px;
+  margin: 12px 0;
+  background: #fff;
+  border: 1px solid #dedce7;
+  border-radius: 14px;
+  color: #211b40;
+  min-width: 0;
+}
+.card h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.card form,
+.card label {
+  display: grid;
+  gap: 8px;
+}
+.card form {
+  gap: 14px;
+}
+.card label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.card input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbc8d8;
+  border-radius: 8px;
+  font: inherit;
+}
+.card button {
+  background: #2d2163;
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  margin: 2px 5px 2px 0;
+  font-weight: 600;
+}
+.card button + button {
+  background: #f0edf5;
+  color: #30265d;
+}
+.card p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+.card button:disabled {
+  opacity: 0.65;
+}
+
+.signInCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0;
+  padding: 20px;
+  border: 1px solid #e4e1ec;
+  border-radius: 16px;
+  background: #fff;
+  color: #211b40;
+}
+.prompt { display: flex; align-items: center; gap: 14px; }
+.promptIcon, .stepIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #f3f0f8;
+  color: #392a69;
+  border-radius: 14px;
+}
+.promptIcon { width: 42px; height: 42px; }
+.prompt h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
+.prompt p, .step > p { margin: 5px 0 0; color: #686579; font-size: 14px; line-height: 1.5; }
+.primaryAction {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #30245e;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.primaryAction:hover:enabled { background: #423274; }
+.primaryAction:active:enabled { transform: scale(.98); }
+.primaryAction:disabled { background: #eceaf1; color: #686477; cursor: default; }
+.signInCard button:focus-visible { outline: 3px solid #9385ba; outline-offset: 3px; }
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: #211b40;
+  background: #fff;
+  box-shadow: 0 20px 80px #1c16352e;
+}
+.dialog::backdrop { background: rgb(23 19 44 / 35%); backdrop-filter: blur(4px); }
+.dialog[open] { animation: signInEnter 220ms cubic-bezier(.2,.75,.25,1) both; }
+.dialog[open]::backdrop { animation: backdropEnter 180ms ease-out both; }
+.surface { position: relative; padding: 26px 20px; }
+.close, .changeNumber { border: 0; font: inherit; cursor: pointer; }
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  color: #696477;
+  background: transparent;
+}
+.close:hover, .changeNumber:hover { background: #f5f3f8; }
+.step { animation: stepEnter 200ms ease-out both; }
+.stepHeading { display: flex; align-items: center; gap: 12px; padding-inline-end: 36px; }
+.stepIcon { width: 40px; height: 40px; }
+.step > p { margin-top: 12px; font-size: 13px; }
+.step h2 { margin: 0; font-size: clamp(22px, 4vw, 26px); line-height: 1.18; letter-spacing: -.04em; font-weight: 650; }
+.step form { margin-top: 24px; display: grid; gap: 8px; }
+.step label { font-size: 13px; font-weight: 650; }
+.inputGroup {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border: 1px solid #c9c5d5;
+  border-radius: 12px;
+  background: white;
+}
+.inputGroup:focus-within { border-color: #66528f; box-shadow: 0 0 0 3px #eeeaf5; }
+.inputGroup span { padding: 0 12px 0 14px; border-right: 1px solid #dfdce8; font-size: 15px; }
+.inputGroup input {
+  flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0 14px;
+  border: 0; border-radius: inherit; outline: none; background: transparent; color: inherit;
+  font: inherit; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.dialog .inputGroup input:focus-visible { outline: 0; }
+.codeInput { letter-spacing: .24em; }
+.codeInput::placeholder { letter-spacing: normal; }
+.step .primaryAction { margin-top: 10px; min-height: 48px; border-radius: 12px; }
+.step .error { margin: 0; font-size: 13px; color: #a43130; }
+.changeNumber { min-height: 42px; color: #48386f; background: transparent; border-radius: 10px; font-size: 14px; }
+@keyframes signInEnter { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes stepEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes backdropEnter { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 520px) {
+  .signInCard { padding: 16px; gap: 12px; }
+  .promptIcon { display: none; }
+  .prompt h2 { font-size: 16px; }
+  .prompt p { font-size: 13px; }
+  .signInCard > .primaryAction { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open], .dialog[open]::backdrop, .step { animation: none; }
+  .primaryAction { transition: none; }
+}

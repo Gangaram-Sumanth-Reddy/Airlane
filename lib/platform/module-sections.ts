@@ -1,0 +1,70 @@
+import type { Module } from "./modules";
+
+export const contentLabels: Record<string, string> = {
+  home: "Homepage content",
+  about: "About Us",
+  services: "Services",
+  faqs: "FAQs",
+  terms: "Terms & Conditions",
+  privacy: "Privacy Policy",
+  banner: "Website banners",
+};
+export const sections: Partial<Record<Module, Record<string, string>>> = {
+  notifications:{"":"All communications", email:"Email", whatsapp:"WhatsApp",failed:"Failed",pending:"Pending"},
+  support:{"":"All enquiries",open:"Open enquiries",progress:"In progress",resolved:"Resolved"},
+  reviews:{"":"All reviews",pending:"Pending moderation",approved:"Published",rejected:"Rejected",featured:"Featured testimonials"},
+  pricing: {
+    "": "Fare proposals & current estimates",
+    base: "Base & vehicle fares",
+    airport: "Airport transfer pricing",
+    routes: "Route-based pricing",
+    charges: "Additional charges",
+    waiting: "Waiting and night charges",
+    discounts: "Discounts and promotional pricing",
+    estimate: "Fare estimation rules",
+  },
+  staff: {
+    "": "Staff accounts",
+    admins: "Admin users",
+    access: "Roles & module-level access",
+    activity: "Staff activity",
+    status: "Account status",
+  },
+  audit: {
+    "": "All activity",
+    admin: "Admin activity logs",
+    bookings: "Booking change history",
+    assignments: "Driver assignment changes",
+    pricing: "Pricing change history",
+    passengers: "Passenger record changes",
+    system: "System activity history",
+  },
+  content: { "": "Website content", ...contentLabels, seo: "SEO metadata" },
+  settings: {
+    "": "General preferences",
+    general:"Operational preferences",company: "Company information",
+    contacts: "Contact details",
+    email: "Email configuration",
+    whatsapp: "WhatsApp configuration",
+    booking: "Booking configuration",
+    currency: "Currency and tax settings",
+    timezone: "Time zone settings",
+  },
+  integrations: {
+    "": "Integration health & status",
+    database: "Supabase",
+    email: "Resend",
+    whatsapp: "WhatsApp Click-to-Chat",
+    maps: "Google Maps",
+    external: "External services",
+  },
+};
+export const settingSections: Record<string, string[]> = {
+  company: ["company","business_address","company_website","company_description"],
+  general:["page_size","dashboard_days"],contacts: ["supportPhone", "supportEmail", "whatsapp"],
+  email: ["email_reply_to"],
+  whatsapp: ["whatsapp"],
+  booking: ["reservation_minutes","cutoff_minutes"],
+  currency: ["currency", "tax_percent"],
+  timezone: ["time_zone"],
+};

@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="error-page"><div><h1>Page not found</h1><p>That Airlane page isn’t available.</p><a className="button primary" href="/">Go to Airlane</a></div></main>}
