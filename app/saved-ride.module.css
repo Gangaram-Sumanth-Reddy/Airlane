@@ -20,7 +20,7 @@
 }
 .card h2 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
 .order { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 25px; }
-.badge { border-radius: 20px; padding: 5px 10px; color: #85401d; background: #fff1e8; font-size: 12px; font-weight: 650; }
+.badge { border-radius: 20px; padding: 5px 10px; color: #0a4542; background: #d4efed; font-size: 12px; font-weight: 650; }
 .badge[data-status="Completed"] { color: #236742; background: #edf6ef; }
 .badge[data-status="Assigned"] { color: #473b85; background: #f1eef9; }
 .badge[data-status="Cancelled"] { color: #92423b; background: #fcf0ee; }
@@ -75,7 +75,7 @@
 .progress li:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: calc(50% + 15px); width: calc(100% - 30px); top: 12px; border-top: 2px dotted #c5c0d1; }
 .progress span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f2f1f6; }
 .progress svg { width: 14px; height: 14px; }
-.progress [data-reached="true"] span { color: #934110; background: #fff0e5; }
+.progress [data-reached="true"] span { color: #0e5c58; background: #d4efed; }
 .progress [aria-current="step"] { color: var(--ink); font-weight: 700; }
 .vehicle { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px; border-radius: 12px; background: #f6f5fa; }
 .vehicle img { flex: none; width: min(31%, 112px); height: 60px; object-fit: contain; }

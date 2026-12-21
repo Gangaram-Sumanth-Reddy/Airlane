@@ -1,6 +1,6 @@
 .boundary {
   --ops-ink: #1c2032; --ops-muted: #586273; --ops-border: #dedfe6; --ops-bg: #f6f7f9;
-  --ops-indigo: #45368b; --ops-orange: #cf6027;
+  --ops-indigo: #45368b; --ops-orange: #0e5c58;
   min-height: 100dvh; background: var(--ops-bg); color: var(--ops-ink); font: 14px/1.5 Arial, sans-serif;
 }
 :global(body):has(.boundary) :global(#site-footer) { display: none; }
@@ -12,9 +12,9 @@
 .sidebar, .drawerInside { background: #fff; display: flex; flex-direction: column; padding: 0 10px 8px; }
 .sidebar { position: sticky; top: 0; height: 100dvh; overflow: hidden; border-right: 1px solid var(--ops-border); }
 .brandRow { height: 59px; display: flex; flex-shrink: 0; align-items: center; padding: 0 9px; justify-content: space-between; }
-.brandRow svg:global(.brand) { width: 120px; height: auto; }
-.railMark { display: block; width: 34px; height: auto; }
-.mobileMark { display: none; width: 28px; height: auto; }
+.brandRow img:global(.brand) { height: 36px; width: auto; }
+.railMark { display: block; height: 32px; width: auto; }
+.mobileMark { display: none; height: 26px; width: auto; }
 .sidebar .brandRow { position: sticky; top: 0; z-index: 1; background: white; }
 .shell[data-collapsed="true"] { grid-template-columns: 72px minmax(0, 1fr); }
 .shell[data-collapsed="true"] .sidebar { padding-inline: 8px; }
@@ -109,7 +109,7 @@
 .metricTop { gap: 10px; font-size: 13px; font-weight: 600; color: #424b5b; }
 .iconTile { width: 30px; height: 30px; border-radius: 7px; }
 .iconTile[data-tone=ink] { background: #edf1f6; color: #435b74; }
-.iconTile[data-tone=amber] { background: #fbefde; color: #985719; }
+.iconTile[data-tone=amber] { background: #d4efed; color: #0e5c58; }
 .iconTile[data-tone=green] { background: #e6f2ee; color: #277259; }
 .metricBottom b, .coverage b, .quote { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .metricBottom > svg { color: #8c92a0; }
@@ -161,7 +161,7 @@
 .badge[data-tone=purple] { background: #eeeafa; color: #55418a; }
 .badge[data-tone=blue] { background: #e8f0fa; color: #335b86; }
 .badge[data-tone=green] { background: #e6f4ed; color: #246b4b; }
-.badge[data-tone=amber] { background: #fff1d9; color: #845219; }
+.badge[data-tone=amber] { background: #d4efed; color: #0a4542; }
 .badge[data-tone=red] { background: #fbe9e9; color: #933834; }
 .empty, .loading { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--ops-muted); font-size: 13px; }
 .empty { flex-direction: column; padding: 35px 21px; text-align: center; }
@@ -241,7 +241,7 @@
   text-align: center;
 }
 .loginHeading { display: grid; justify-items: center; }
-.loginHeading svg:global(.brand) { width: 132px; height: auto; }
+.loginHeading img:global(.brand) { height: 48px; width: auto; }
 .loginCard h1 { margin-top: 23px; font-size: 30px; }
 .loginHeading p { margin: 5px 0 0; color: var(--ops-muted); font-size: 14px; }
 .loginCard form { margin: 25px 0 14px; display: grid; gap: 16px; text-align: left; }

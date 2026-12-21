@@ -1,7 +1,7 @@
 .sections, .footer {
   --ink: #191638;
   --muted: #59576e;
-  --orange: #c44a10;
+  --orange: #0e5c58;
   color: var(--ink);
 }
 .sections {
@@ -24,7 +24,7 @@
   width: clamp(76px, 8.6vw, 128px);
   height: 4px;
   margin-top: 13px;
-  background: #ef5f18;
+  background: #0e5c58;
 }
 .sections > section, .footerInner { width: var(--desktop-content); margin-inline: auto; }
 .sections button, .footer button { cursor: pointer; }
@@ -180,9 +180,9 @@
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: #fffaf7;
+  background: #e8f5f4;
   color: var(--orange);
-  box-shadow: 0 2px 6px #5b30250c;
+  box-shadow: 0 2px 6px #0e5c580c;
 }
 .highlights svg { width: 23px; height: 23px; stroke-width: 1.8; }
 
@@ -229,10 +229,10 @@
 .webTile {
   width: 88%;
   aspect-ratio: 1;
-  border: 1px solid #f0dccc;
+  border: 1px solid #c0dcd9;
   border-radius: 24%;
-  background: linear-gradient(145deg, #fffaf5, #ffeadb);
-  box-shadow: 0 6px 11px #73422010, inset 0 1px 0 #fff;
+  background: linear-gradient(145deg, #f0faf9, #d8efed);
+  box-shadow: 0 6px 11px #0e5c5810, inset 0 1px 0 #fff;
 }
 .webTile > svg { width: 55%; }
 .webTile span {
@@ -245,7 +245,7 @@
   height: 24px;
   border: 2px solid white;
   border-radius: 50%;
-  background: #bf460e;
+  background: #0e5c58;
   color: white;
 }
 .phoneTile {

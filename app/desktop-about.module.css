@@ -1,7 +1,7 @@
 .page {
   --ink: #1b1836;
   --muted: #565467;
-  --orange: #f67533;
+  --orange: #0e5c58;
   color: var(--ink);
   background: #fff;
   padding-top: clamp(24px, 3vw, 48px);
@@ -62,7 +62,7 @@
   width: 1px;
   background: repeating-linear-gradient(to bottom, #a19bb469 0 4px, transparent 4px 10px);
 }
-.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .045em; color: #f9d3bb; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .045em; color: #a8d8d4; }
 .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--orange); }
 .intro h1 {
   margin: 21px 0 18px;
@@ -72,7 +72,7 @@
   letter-spacing: -.06em;
   font-weight: 650;
 }
-.intro em { font-family: Baskervville, Georgia, serif; font-style: italic; font-weight: 400; color: #ffae78; }
+.intro em { font-family: Baskervville, Georgia, serif; font-style: italic; font-weight: 400; color: #7dd4cf; }
 .lead { margin: 0; max-width: 38ch; color: #e3dfe9; font-size: clamp(15px, 1.18vw, 18px); line-height: 1.6; }
 .terminal { position: relative; min-width: 0; margin: 10px; overflow: hidden; border-radius: 6px 14px 14px 6px; background: #796452; }
 .terminal img, .portrait img { object-fit: cover; }
@@ -91,7 +91,7 @@
 .steps li:not(:last-child)::before {
   content: ""; position: absolute; top: 20px; left: 52px; right: calc(12px - var(--gap)); height: 1px; background: #e6ded9;
 }
-.stop { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #fff0e5; color: #ad450f; }
+.stop { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #e8f5f4; color: #0e5c58; }
 .page h3 { margin: 14px 0 5px; color: var(--ink); font-size: 19px; font-weight: 670; line-height: 1.3; letter-spacing: -.022em; }
 .steps p, .gallery p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .riders { background: #f7f5f2; }

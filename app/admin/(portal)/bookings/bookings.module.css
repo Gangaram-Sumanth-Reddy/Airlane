@@ -1,6 +1,6 @@
 .page {
   --ink: #151b3c; --muted: #526080; --accent: #4828c5; --border: #e1e6f0;
-  --orange: #b44710; --orange-light: #fff0e4; --orange-ink: #87380d;
+  --orange: #0e5c58; --orange-light: #d4efed; --orange-ink: #0a4542;
   display: flex; flex-direction: column; flex: 1; width: 100%; min-height: 0; gap: clamp(12px,1.9dvh,22px);
 }
 .page :is(button,select):enabled { cursor: pointer; }
@@ -17,9 +17,9 @@
   color: var(--ink); background: #fff; font-size: 12px; font-weight: 550;
 }
 .filterButton { width: 40px; padding: 0; color: var(--muted); }
-.overviewButton:hover, .filterButton:hover, .overviewButton[aria-expanded=true] { border-color: #e8b48d; background: var(--orange-light); color: var(--orange-ink); }
+.overviewButton:hover, .filterButton:hover, .overviewButton[aria-expanded=true] { border-color: #9fd3cf; background: var(--orange-light); color: var(--orange-ink); }
 .export { background: var(--orange); border-color: var(--orange); color: white; }
-.export:hover { background: #923707; border-color: #923707; }
+.export:hover { background: #0a4542; border-color: #0a4542; }
 .inlineLink { color: var(--accent); font-weight: 600; }
 .primary, .drawerFoot .primary, .drawerFoot .danger { color: #fff; background: var(--accent); border-color: var(--accent); }
 .drawerFoot .primary:hover { background: #37209b; }
@@ -54,12 +54,12 @@
 .tabs { margin-left: auto; display: flex; overflow-x: auto; scrollbar-width: thin; max-width: 100%; }
 .tabs a { white-space: nowrap; padding: 18px clamp(8px,1vw,17px) 16px; border-bottom: 2px solid transparent; font-size: 12px; font-weight: 500; }
 .tabs a[aria-current=page] { border-color: var(--orange); color: var(--orange-ink); }
-.tabs a:hover { background: #fff7f0; }
+.tabs a:hover { background: #eaf6f5; }
 .tableWrap { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; scrollbar-width: thin; }
 .emptyState { flex: 1; display: grid; place-items: center; }
 .table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; font-size: clamp(11px,.81vw,13px); line-height: 1.4; }
 .table :is(th,td) { padding: 14px 5px; vertical-align: middle; }
-.table th { position: sticky; top: 0; z-index: 3; background: var(--orange-light); color: var(--orange-ink); border-bottom: 1px solid #f2d5be; font-weight: 600; }
+.table th { position: sticky; top: 0; z-index: 3; background: var(--orange-light); color: var(--orange-ink); border-bottom: 1px solid #9fd3cf; font-weight: 600; }
 .table td { border-bottom: 1px solid #ebedf3; overflow-wrap: anywhere; }
 .table :is(th,td):first-child { padding-left: 17px; }
 .table :is(th,td):last-child { text-align: center; padding-inline: 7px 16px; }
@@ -76,7 +76,7 @@
 .cellIcon svg, .tripType svg { flex: none; color: var(--muted); }
 .driverCell i { flex: none; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; background: #edeafa; color: #443191; font-size: 11px; font-style: normal; }
 .rowAction { position: relative; z-index: 2; display: inline-grid; place-items: center; vertical-align: middle; width: 31px; height: 31px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); background: white; }
-.rowAction:hover, .rowAction:focus-visible { background: var(--orange-light); color: var(--orange-ink); border-color: #e8b48d; }
+.rowAction:hover, .rowAction:focus-visible { background: var(--orange-light); color: var(--orange-ink); border-color: #9fd3cf; }
 .status { max-width: 100%; border-radius: 99px; padding: 4px 8px; line-height: 1.2; font-size: 11px; font-weight: 600; background: #eef0f6; color: #495577; }
 .status[data-status=Confirmed] { color: #2359a5; background: #e7f0ff; }
 .status[data-status=Assigned] { color: #167044; background: #e0f3e5; }

@@ -11,7 +11,7 @@
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  background: #fbf5f0;
+  background: #f0faf9;
 }
 .heroArt {
   position: absolute;
@@ -24,7 +24,7 @@
 .hero .inner { padding-block: clamp(28px, 3.2vw, 54px); }
 .eyebrow {
   display: inline-block;
-  padding: 6px 12px; border-radius: 24px; background: #ffdfd1; color: #712e1a;
+  padding: 6px 12px; border-radius: 24px; background: #d4efed; color: #0a4542;
   font-size: 13px; font-weight: 650;
 }
 .hero h1 {
@@ -42,7 +42,7 @@
   color: var(--contact-ink); font-size: 16px; font-weight: 650; text-decoration: none;
 }
 .quickLinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.quickLinks svg { width: 22px; height: 22px; flex: none; color: #c54b17; }
+.quickLinks svg { width: 22px; height: 22px; flex: none; color: #0e5c58; }
 .whatsapp svg { color: #168348; }
 .option, .assistance, .form, .helpTopics {
   border-radius: 17px; border: 1px solid var(--card-line);
@@ -55,14 +55,14 @@
 .option:hover, .assistance:hover { border-color: #c8bfdc; }
 .optionIcon, .topicIcon {
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  color: #c54b17; background: #fff0e7;
+  color: #0e5c58; background: #d4efed;
 }
 .optionIcon svg, .topicIcon svg { width: 22px; height: 22px; }
 .option strong, .assistance strong, .helpTopics strong { display: block; font-weight: 680; line-height: 1.2; }
 .option small, .helpTopics small, .assistance > span { display: block; margin-top: 4px; color: var(--contact-muted); font-size: 14px; line-height: 1.35; }
 .assistance {
   padding: 17px 22px; text-align: left; color: inherit; cursor: pointer;
-  background: linear-gradient(90deg, #fff4ed 35%, #fff4edb5 65%, transparent), url('/images/contact-terminal.webp') center 89% / cover;
+  background: linear-gradient(90deg, #eaf6f5 35%, #eaf6f5b5 65%, transparent), url('/images/contact-terminal.webp') center 89% / cover;
 }
 .assistance strong { font-size: 19px; }
 .assistance .findBooking { display: inline-flex; align-items: center; gap: 6px; color: #322466; font-weight: 650; margin-top: 10px; }
@@ -71,7 +71,7 @@
 .form p { font-size: 15px; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .fields label { display: grid; gap: 6px; min-width: 0; color: var(--contact-ink); font-size: 14px; font-weight: 640; }
-.fields em { color: #bd430d; font-style: normal; }
+.fields em { color: #0e5c58; font-style: normal; }
 .fields :is(input, select, textarea) {
   min-width: 0; width: 100%; padding: 10px 12px; border: 1px solid #dcd8e6; border-radius: 9px;
   background: #fcfbfe; color: var(--contact-ink); font: inherit; font-size: 15px; font-weight: 400;
@@ -82,10 +82,10 @@
 .message { grid-column: 1 / -1; }
 .submit {
   display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px;
-  border: 0; border-radius: 12px; background: linear-gradient(100deg,#f77020,#e84e08);
+  border: 0; border-radius: 12px; background: linear-gradient(100deg,#0e5c58,#127a74);
   color: white; font-weight: 700; cursor: pointer;
 }
-.submit:hover { background: #d44b0a; }
+.submit:hover { background: #0a4542; }
 .page :is(a, button, input, select, textarea):focus-visible { outline: 3px solid #7661ac; outline-offset: 2px; }
 .helpTopics {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;

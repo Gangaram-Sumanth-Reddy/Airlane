@@ -78,9 +78,9 @@
 .filters button:hover { border-color: #aea8ca; background: #fff; }
 .filters button[aria-pressed="true"], .book {
   color: white;
-  border: 1px solid #e25312;
-  background: linear-gradient(108deg, #f46818, #e8500c);
-  box-shadow: 0 4px 10px #c34b1020;
+  border: 1px solid #0a4542;
+  background: linear-gradient(108deg, #0e5c58, #127a74);
+  box-shadow: 0 4px 10px #0e5c5820;
 }
 
 .panel {
